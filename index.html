@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sajjad Hussain | Robotics & AI Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --bg-soft: #111a2e;
+      --card: rgba(255,255,255,0.06);
+      --card-border: rgba(255,255,255,0.12);
+      --text: #e8eefc;
+      --muted: #a8b3cf;
+      --accent: #4da3ff;
+      --accent-2: #7ad7ff;
+      --white: #ffffff;
+      --shadow: 0 16px 40px rgba(0,0,0,0.28);
+      --radius: 22px;
+      --max: 1180px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Arial, Helvetica, sans-serif;
+      background:
+        radial-gradient(circle at top right, rgba(77,163,255,0.18), transparent 30%),
+        radial-gradient(circle at top left, rgba(122,215,255,0.12), transparent 25%),
+        linear-gradient(180deg, #09111f 0%, #0b1220 100%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    .container {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      backdrop-filter: blur(14px);
+      background: rgba(9, 17, 31, 0.72);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 16px 0;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: var(--white);
+    }
+
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .nav-links a:hover { color: var(--white); text-decoration: none; }
+
+    .hero {
+      padding: 72px 0 34px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.95fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .panel, .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .panel {
+      padding: 34px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(77,163,255,0.14);
+      color: var(--accent-2);
+      font-size: 0.9rem;
+      margin-bottom: 16px;
+      border: 1px solid rgba(122,215,255,0.18);
+    }
+
+    h1 {
+      font-size: clamp(2.25rem, 4vw, 4rem);
+      line-height: 1.08;
+      margin: 0 0 14px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 840px;
+      margin-bottom: 22px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin: 22px 0 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 18px;
+      border-radius: 14px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #07111f;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      border-color: rgba(255,255,255,0.16);
+      color: var(--white);
+    }
+
+    .btn:hover { transform: translateY(-1px); text-decoration: none; }
+
+    .hero-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0,1fr));
+      gap: 14px;
+      margin-top: 24px;
+    }
+
+    .stat {
+      padding: 16px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.4rem;
+      color: var(--white);
+    }
+
+    .mini-card {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(77,163,255,0.24), rgba(122,215,255,0.15));
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .contact-list {
+      display: grid;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.98rem;
+    }
+
+    section {
+      padding: 22px 0;
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.7rem;
+    }
+
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      max-width: 720px;
+    }
+
+    .grid-2, .grid-3 {
+      display: grid;
+      gap: 18px;
+    }
+
+    .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+    .card {
+      padding: 24px;
+    }
+
+    .card h3 {
+      margin: 0 0 10px;
+      font-size: 1.1rem;
+    }
+
+    .muted { color: var(--muted); }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .pill {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(77,163,255,0.1);
+      color: #d8eeff;
+      border: 1px solid rgba(122,215,255,0.12);
+      font-size: 0.92rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-item {
+      position: relative;
+      padding: 22px 22px 22px 24px;
+      border-left: 3px solid rgba(122,215,255,0.3);
+      background: rgba(255,255,255,0.04);
+      border-radius: 0 18px 18px 0;
+    }
+
+    .timeline-item h3, .timeline-item h4 {
+      margin: 0 0 6px;
+    }
+
+    .timeline-meta {
+      color: var(--accent-2);
+      font-size: 0.95rem;
+      margin-bottom: 10px;
+    }
+
+    ul.clean {
+      margin: 10px 0 0 18px;
+      padding: 0;
+      color: var(--muted);
+    }
+
+    ul.clean li { margin-bottom: 8px; }
+
+    .publication {
+      display: grid;
+      gap: 10px;
+      padding: 20px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    .publication-title {
+      font-weight: 700;
+      color: var(--white);
+    }
+
+    .publication-meta {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .news-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .news-item {
+      padding: 16px 18px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.08);
+      color: var(--muted);
+    }
+
+    .news-item strong { color: var(--white); }
+
+    footer {
+      padding: 30px 0 48px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid, .grid-2, .grid-3 {
+        grid-template-columns: 1fr;
+      }
+      .hero-meta {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 720px) {
+      nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+      .panel, .card, .mini-card {
+        padding: 22px;
+      }
+      .hero {
+        padding-top: 44px;
+      }
+      h1 { font-size: 2.25rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav>
+        <div class="brand">Sajjad Hussain</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#education">Education</a>
+          <a href="#experience">Experience</a>
+          <a href="#projects">Projects</a>
+          <a href="#publications">Publications</a>
+          <a href="#skills">Skills</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="panel">
+          <div class="eyebrow">Robotics • AI • Multimodal Human–Robot Interaction</div>
+          <h1>PhD Researcher building intelligent robotic systems that understand gesture, vision, and language.</h1>
+          <p class="lead">
+            I am Sajjad Hussain, a Robotics and Artificial Intelligence researcher specialising in multimodal AI for human–robot interaction. My work combines computer vision, gesture understanding, large language models, contextual reasoning, and robotic control to create real-time, safe, and interpretable robotic systems.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#publications">View Publications</a>
+            <a class="btn btn-secondary" href="mailto:S.Hussain4@brighton.ac.uk">Email Me</a>
+          </div>
+          <div class="hero-meta">
+            <div class="stat"><strong>7+</strong><span class="muted">Research publications and conference outputs</span></div>
+            <div class="stat"><strong>3+ Years</strong><span class="muted">PhD research in Robotics and AI</span></div>
+            <div class="stat"><strong>4 Platforms</strong><span class="muted">Franka, Spot, Robothespian, TurtleBot3</span></div>
+          </div>
+        </div>
+        <aside class="panel mini-card">
+          <div>
+            <div class="avatar">SH</div>
+            <h3 style="margin:16px 0 8px; font-size:1.3rem;">Sajjad Hussain</h3>
+            <p class="muted" style="margin:0;">PhD in Robotics and AI, University of Brighton</p>
+          </div>
+          <div class="contact-list">
+            <div><strong>Location:</strong> Brighton, United Kingdom</div>
+            <div><strong>Phone:</strong> +44 7901 235580</div>
+            <div><strong>Email:</strong> <a href="mailto:S.Hussain4@brighton.ac.uk">S.Hussain4@brighton.ac.uk</a></div>
+            <div><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/880sajjad-hussain" target="_blank">linkedin.com/in/880sajjad-hussain</a></div>
+          </div>
+          <div class="pills">
+            <span class="pill">ROS / ROS2</span>
+            <span class="pill">PyTorch</span>
+            <span class="pill">Computer Vision</span>
+            <span class="pill">LLMs</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>About</h2>
+            <p>A concise profile built from your CV, publication list, and supporting statement.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Professional Profile</h3>
+            <p class="muted">
+              My research focuses on integrating computer vision, gesture understanding, language models, and contextual reasoning into intelligent robotic systems capable of real-time perception, decision-making, and safe physical interaction. I design end-to-end deep learning pipelines for image and video analysis, multimodal fusion, and GPU-accelerated inference.
+            </p>
+            <p class="muted">
+              I am particularly interested in scalable AI architectures, multimodal representation learning, interpretable interaction models, robust perception systems, and resilient autonomous robotics for dynamic real-world environments.
+            </p>
+          </div>
+          <div class="card">
+            <h3>Research Objective</h3>
+            <p class="muted">
+              To develop robust autonomous robotic systems that operate reliably in real-world environments by combining experimental test rigs, instrumentation, digital twins, and machine learning-based adaptation. My broader goal is to enable self-reconfiguration, self-healing, and self-repair behaviours that reduce maintenance demands and improve resilience across the system life cycle.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="focus">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Research Interests</h2>
+            <p>Core themes across multimodal AI, robotics, perception, and resilient autonomous systems.</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="pills">
+            <span class="pill">Multimodal Artificial Intelligence</span>
+            <span class="pill">Human–Robot Interaction</span>
+            <span class="pill">Computer Vision</span>
+            <span class="pill">Gesture & Intent Modelling</span>
+            <span class="pill">Vision-Language Integration</span>
+            <span class="pill">Real-Time Perception Systems</span>
+            <span class="pill">Safe & Interpretable AI</span>
+            <span class="pill">Robotic Manipulation</span>
+            <span class="pill">Digital Twins</span>
+            <span class="pill">Resilient Autonomy</span>
+            <span class="pill">Self-Reconfiguration</span>
+            <span class="pill">Predictive Maintenance</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Education</h2>
+            <p>Academic training in robotics, AI, and mechanical engineering.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>PhD in Robotics and Artificial Intelligence</h3>
+            <div class="timeline-meta">University of Brighton, United Kingdom • 2023 – Jan 2026</div>
+            <p class="muted">Thesis: <em>Machine Learning-Driven Multimodal Control for Human-Robot Interaction</em></p>
+          </div>
+          <div class="timeline-item">
+            <h3>M.Tech in Mechanical Engineering</h3>
+            <div class="timeline-meta">Jamia Millia Islamia, India • 2019 – 2021</div>
+            <p class="muted">Grade: 89.70%</p>
+          </div>
+          <div class="timeline-item">
+            <h3>B.Tech in Mechanical Engineering</h3>
+            <div class="timeline-meta">AKTU, India • 2015 – 2019</div>
+            <p class="muted">Grade: 79.12%</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="expertise">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Core Expertise</h2>
+            <p>Research and engineering strengths aligned with robotics and AI roles.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card"><h3>Multimodal AI</h3><p class="muted">Fusion of vision, gesture, and language for intent-aware robotic systems.</p></div>
+          <div class="card"><h3>Computer Vision</h3><p class="muted">Image and video understanding, spatio-temporal modelling, pose estimation, and gesture recognition.</p></div>
+          <div class="card"><h3>Deep Learning</h3><p class="muted">CNNs, 3D CNNs, transfer learning, self-supervised learning, and transformer-based video models.</p></div>
+          <div class="card"><h3>Human–Robot Interaction</h3><p class="muted">Gesture-to-action mapping, multimodal control frameworks, and safety-aware interaction modelling.</p></div>
+          <div class="card"><h3>Scalable AI Systems</h3><p class="muted">GPU acceleration, latency optimisation, reproducible training workflows, and benchmarking.</p></div>
+          <div class="card"><h3>Digital Twin & Resilience</h3><p class="muted">Simulation-driven evaluation, degradation modelling, and self-engineering concepts.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="platforms">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Robotic Platforms</h2>
+            <p>Hands-on exposure to real robotic systems and simulation stacks.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Real Systems</h3>
+            <ul class="clean">
+              <li><strong>Franka Emika Panda (7-DoF):</strong> motion planning, manipulation pipelines, HRI mapping, task execution.</li>
+              <li><strong>Boston Dynamics Spot:</strong> exposure to mobile autonomy concepts and demo-oriented deployment.</li>
+              <li><strong>Robothespian:</strong> human-facing interaction and applied HRI research context.</li>
+              <li><strong>TurtleBot3:</strong> teleoperation, sensing, and navigation workflows.</li>
+              <li><strong>Intel RealSense D435i:</strong> RGB-D acquisition and streaming pipelines.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Simulation & Tools</h3>
+            <ul class="clean">
+              <li>Gazebo</li>
+              <li>MoveIt</li>
+              <li>PyBullet</li>
+              <li>NVIDIA Isaac Sim</li>
+              <li>MATLAB / Simulink</li>
+              <li>Ansys Mechanical Workbench</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Experience</h2>
+            <p>Academic teaching, industrial simulation, and research-led development.</p>
+          </div>
+        </div>
+        <div class="timeline">
+          <div class="timeline-item">
+            <h3>University of Brighton</h3>
+            <div class="timeline-meta">Hourly Paid Lecturer / Teaching Support • Sep 2025 – Present</div>
+            <ul class="clean">
+              <li>Delivered laboratory-based teaching in programming and engineering modules.</li>
+              <li>Designed and delivered hands-on learning activities aligned with robotics and engineering problem-solving.</li>
+              <li>Supported student research and supervised technical mini-projects.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h3>University of Brighton</h3>
+            <div class="timeline-meta">Graduate Teaching Assistant • Jan 2025 – Present</div>
+            <ul class="clean">
+              <li>Supported undergraduate modules including CI401 and CI453.</li>
+              <li>Facilitated lab sessions, assignments, mentoring, and revision support.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h3>Bosch Global Software Technologies</h3>
+            <div class="timeline-meta">Associate Software Engineer / FEA Simulation Engineer • Jun 2022 – Dec 2023</div>
+            <ul class="clean">
+              <li>Designed vibration fixtures and simulation workflows using modal, harmonic, and random vibration analysis.</li>
+              <li>Supported automotive component validation planning and engineering documentation.</li>
+            </ul>
+          </div>
+          <div class="timeline-item">
+            <h3>MMANTC College, Pune University</h3>
+            <div class="timeline-meta">Assistant Professor • Oct 2021 – Jun 2022</div>
+            <ul class="clean">
+              <li>Taught CAD/CAE, FEA, mechanical design, drafting, and simulation-driven engineering workflows.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Selected Research Projects</h2>
+            <p>Highlighted work from the CV, publication list, and supporting statement.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Multimodal HRI Control for Robotic Manipulation</h3>
+            <p class="muted">Developed gesture- and speech-based control pipelines for robotic manipulation with multimodal recognition, intent mapping, and real-time task execution using Franka Emika Panda.</p>
+          </div>
+          <div class="card">
+            <h3>Spatio-Temporal Video Modelling</h3>
+            <p class="muted">Implemented CNN, 3D CNN, and transformer-based video models and optimised inference pipelines for robotics applications.</p>
+          </div>
+          <div class="card">
+            <h3>RGB-D Perception Integration</h3>
+            <p class="muted">Built RealSense D435i acquisition, fusion, and real-time inference workflows suitable for robot perception.</p>
+          </div>
+          <div class="card">
+            <h3>Vibration Fixture Development</h3>
+            <p class="muted">Designed validation fixtures in Ansys and performed transfer function and response PSD analysis for automotive components.</p>
+          </div>
+          <div class="card">
+            <h3>Robotic Gripper Grasp Analysis</h3>
+            <p class="muted">Developed mathematical force/torque estimation models and validated them using MATLAB and simulation.</p>
+          </div>
+          <div class="card">
+            <h3>Grant & Proposal Development</h3>
+            <p class="muted">Contributed to EPSRC, ARIA, and UKRI-style technical planning including methodology, work packages, risks, milestones, and dissemination.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="publications">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Publications</h2>
+            <p>A selected and organised list of journal, conference, and submitted outputs.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="publication">
+            <div class="publication-title">Real-Time HRI: Human Hand Gesture Mapping for 7-DoF Robotic Arm Operation</div>
+            <div class="publication-meta">Concurrency and Computation: Practice and Experience, Wiley, 2026</div>
+            <div><a href="https://onlinelibrary.wiley.com/doi/10.1002/cpe.70643" target="_blank">Publication Link</a></div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">Integration of Multilingual NLP with 7-DOF Robotic Manipulation for Enhanced Domestic Tasks</div>
+            <div class="publication-meta">IEEE ARM 2025</div>
+            <div><a href="https://ieeexplore.ieee.org/document/11293725" target="_blank">Publication Link</a></div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">A Review of Advances in Large Language and Vision Models for Robotic Manipulation</div>
+            <div class="publication-meta">SN Computer Science, Springer Nature, 2025</div>
+            <div><a href="https://link.springer.com/article/10.1007/s42979-025-04119-6" target="_blank">Publication Link</a></div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">Gesture-Based Manipulation of 7-DOF Robotic Arm for Multi-Step End Task</div>
+            <div class="publication-meta">ICRA@40 Celebration Event, Netherlands, 2024</div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">A Robust and Energy-Efficient Trajectory Planning Framework for High-Degree-of-Freedom Robots</div>
+            <div class="publication-meta">1st German Robotics Conference (RIG), 2025</div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">A Dissection of Factors Influencing Face Recognition Technologies</div>
+            <div class="publication-meta">Lecture Notes of the Institute for Computer Sciences, Social Informatics and Telecommunications Engineering, 2024</div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">Advancements in Gesture Recognition Techniques and Machine Learning for Enhanced Human-Robot Interaction</div>
+            <div class="publication-meta">Available on arXiv</div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">Symbolic Goal-Oriented Speech-Based Task Planning for Reliable Multi-Step Robotic Manipulation</div>
+            <div class="publication-meta">International Conference on Social Robotics (ICSR), 2026</div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">HiPPO-DIK: A Hierarchical Differentiable Learning Approach for Efficient and Accurate Inverse Kinematics in Robotic Manipulation</div>
+            <div class="publication-meta">Under review at IEEE Robotics and Automation Letters (IEEE-RAL)</div>
+          </div>
+          <div class="publication">
+            <div class="publication-title">A Unified Comparative Study of Deep Learning Models for Vision-Based Fall Detection</div>
+            <div class="publication-meta">Conference submission / under review</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="activities">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Conferences, Talks, and Achievements</h2>
+            <p>Scholarly visibility, invited speaking, and recognitions.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Conferences & Workshops</h3>
+            <ul class="clean">
+              <li>ICRA@40, Netherlands</li>
+              <li>1st German Robotics Conference (RIG)</li>
+              <li>NVIDIA GTC 2025, Paris</li>
+              <li>6th UK Robot Manipulation Workshop</li>
+              <li>Humanoid Robot Summit / London Lab Live</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Invited Talks</h3>
+            <ul class="clean">
+              <li>Introduction to Robotics – University of Brighton Open Day lab tours</li>
+              <li>Data and Models in Robotics and AI – MBZUAI, Abu Dhabi</li>
+              <li>Gesture Mapping for Human–Robot Interaction – Doctoral seminar</li>
+              <li>Current Advancements in Robotics and AI – invited expert lecture</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Achievements</h3>
+            <ul class="clean">
+              <li>Fully funded PhD studentship in Robotics and AI</li>
+              <li>UGC-GATE Fellowship</li>
+              <li>Qualified GATE four times</li>
+              <li>Reviewer for ICRA, IROS, RA-L, and Computers and Electronics in Agriculture</li>
+              <li>Active member of IEEE Robotics and Automation Society</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Technical Skills</h2>
+            <p>Programming, AI, robotics, simulation, and software tools.</p>
+          </div>
+        </div>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Programming & AI</h3>
+            <div class="pills">
+              <span class="pill">Python</span><span class="pill">C++</span><span class="pill">MATLAB</span><span class="pill">PyTorch</span><span class="pill">TensorFlow</span><span class="pill">scikit-learn</span><span class="pill">OpenCV</span><span class="pill">MediaPipe</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Robotics & Simulation</h3>
+            <div class="pills">
+              <span class="pill">ROS</span><span class="pill">ROS2</span><span class="pill">MoveIt</span><span class="pill">Gazebo</span><span class="pill">PyBullet</span><span class="pill">Isaac Sim</span><span class="pill">Simulink</span><span class="pill">Ansys</span>
+            </div>
+          </div>
+          <div class="card">
+            <h3>Systems & Tools</h3>
+            <div class="pills">
+              <span class="pill">Linux</span><span class="pill">Docker</span><span class="pill">Git</span><span class="pill">CUDA GPU Workflows</span><span class="pill">LaTeX</span><span class="pill">Excel</span><span class="pill">PowerPoint</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Certifications</h2>
+            <p>Selected technical certifications and professional learning.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <ul class="clean">
+              <li>NVIDIA Isaac Accelerated Robotics – NVIDIA</li>
+              <li>Introduction to Large Language Models – Google</li>
+              <li>Programming Robot with ROS and ROS2 using MATLAB – MathWorks</li>
+              <li>CS50's Introduction to Artificial Intelligence and Python – Harvard University</li>
+              <li>MATLAB Deep Learning & Simulink Onramp – MathWorks</li>
+            </ul>
+          </div>
+          <div class="card">
+            <ul class="clean">
+              <li>Ansys SpaceClaim, Meshing, Random Vibration & Modal Analysis – Ansys</li>
+              <li>Azure Machine Learning Development – LinkedIn Learning</li>
+              <li>Human–Robot Interaction: Theory and Application – Udemy</li>
+              <li>Robotics – AICTE</li>
+              <li>Manufacturing Process Technology – NPTEL</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>Contact</h2>
+            <p>For academic collaborations, research discussions, speaking invitations, and technical roles.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Get in touch</h3>
+            <p class="muted"><strong>Email:</strong> <a href="mailto:S.Hussain4@brighton.ac.uk">S.Hussain4@brighton.ac.uk</a></p>
+            <p class="muted"><strong>Phone:</strong> +44 7901 235580</p>
+            <p class="muted"><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/880sajjad-hussain" target="_blank">linkedin.com/in/880sajjad-hussain</a></p>
+            <p class="muted"><strong>Location:</strong> Brighton, United Kingdom</p>
+          </div>
+          <div class="card">
+            <h3>Suggested next additions</h3>
+            <ul class="clean">
+              <li>Add a professional photo</li>
+              <li>Add GitHub and Google Scholar links</li>
+              <li>Upload a downloadable PDF CV</li>
+              <li>Add project images or demo videos</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      © 2026 Sajjad Hussain • Robotics & AI Portfolio
+    </div>
+  </footer>
+</body>
+</html>
